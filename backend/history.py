@@ -39,7 +39,10 @@ def get_historical_events(birth_date):
     events = []
 
     # Hämtar årtal och beskrivning för varje händelse
-    for event in data.get("events", []):
+    if not isinstance(data, dict) or not isinstance(data.get("events"), list):
+        raise RuntimeError("Wikimedia returnerade ett oväntat svar.")
+
+    for event in data["events"]:
         year = event.get("year")
         text = event.get("text")
 
